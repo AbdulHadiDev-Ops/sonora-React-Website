@@ -1,6 +1,5 @@
 
 /* QUICK ACCESS SECTION */
-
 .quick-section {
   width: 100%;
   margin-top: 35px;
@@ -9,7 +8,6 @@
 }
 
 /* HEADING */
-
 .quick-heading {
   display: flex;
   justify-content: space-between;
@@ -19,282 +17,178 @@
 
 .quick-heading h2 {
   color: #ffffff;
-  font-size: 24px;
+  font-size: 22px;
   font-weight: 700;
-  margin: 0;
 }
 
-.quick-heading span {
-  color: #1ed760;
-  font-size: 13px;
-  cursor: pointer;
-}
-
-/* QUICK GRID */
-
+/* QUICK ACCESS GRID */
 .quick-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
+  gap: 12px;
   width: 100%;
 }
 
 /* QUICK CARD */
-
 .quick-card {
   position: relative;
   display: flex;
   align-items: center;
-  gap: 10px;
-  width: 100%;
+  gap: 12px;
   min-width: 0;
-  min-height: 90px;
+  height: 80px;
+  padding: 8px;
   box-sizing: border-box;
-  background: #151d18;
-  border-radius: 12px;
+  background: #242424;
+  border-radius: 6px;
   overflow: hidden;
-  padding-right: 82px;
-  transition: background 0.3s ease;
+  transition: background 0.2s ease;
 }
 
 .quick-card:hover {
-  background: #202c24;
+  background: #333333;
 }
 
-/* IMAGE */
-
-.quick-card .quick-image {
-  width: 76px;
-  height: 76px;
-  flex-shrink: 0;
+/* SONG IMAGE */
+.quick-card img {
+  width: 64px;
+  height: 64px;
+  min-width: 64px;
   object-fit: cover;
-  display: block;
+  border-radius: 4px;
 }
 
-/* SONG INFO */
-
+/* SONG INFORMATION */
 .quick-info {
   flex: 1;
   min-width: 0;
   overflow: hidden;
 }
 
-.quick-info h3 {
+.quick-info h4,
+.quick-title {
+  display: block;
+  width: 100%;
+  margin: 0 0 5px;
   color: #ffffff;
   font-size: 14px;
-  font-weight: 600;
-  line-height: 1.3;
-  margin: 0;
-  overflow-wrap: anywhere;
-}
-
-.quick-artist {
-  display: block;
-  color: #aaa;
-  font-size: 12px;
-  margin-top: 5px;
+  font-weight: 700;
+  white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  white-space: nowrap;
 }
 
-/* ACTIONS */
+.quick-info p,
+.quick-artist {
+  display: block;
+  margin: 0;
+  color: #b3b3b3;
+  font-size: 12px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
 
+/* PLAY AND LIKE BUTTONS */
 .quick-actions {
   position: absolute;
-  right: 9px;
+  right: 10px;
   top: 50%;
   transform: translateY(-50%);
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 5px;
-  z-index: 3;
+  justify-content: center;
+  gap: 7px;
+  z-index: 2;
 }
 
-/* FAVORITE BUTTON */
-
-.favorite-button {
+/* PLAY BUTTON */
+.quick-play {
+  order: 1;
   position: static;
-  transform: none;
-  background: transparent;
+  width: 34px;
+  height: 34px;
   border: none;
-  color: #ffffff;
-  font-size: 23px;
+  border-radius: 50%;
+  background: #1ed760;
+  color: #000000;
+  font-size: 15px;
   cursor: pointer;
-  padding: 0;
-  width: 30px;
-  height: 36px;
+  opacity: 1;
   display: flex;
   align-items: center;
   justify-content: center;
-  flex-shrink: 0;
+}
+
+/* FAVORITE BUTTON */
+.favorite-button {
+  order: 2;
+  position: static;
+  width: 30px;
+  height: 30px;
+  border: none;
+  background: transparent;
+  color: #ffffff;
+  font-size: 19px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* HOVER EFFECTS */
+.quick-play:hover {
+  transform: scale(1.08);
 }
 
 .favorite-button:hover {
   color: #1ed760;
 }
 
-/* PLAY BUTTON */
-
-.quick-play {
-  position: static;
-  transform: none;
-  width: 38px;
-  height: 38px;
-  border: none;
-  border-radius: 50%;
-  background: #1ed760;
-  color: #071009;
-  font-size: 13px;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  opacity: 0;
-  transition: 0.2s ease;
-}
-
-.quick-card:hover .quick-play {
-  opacity: 1;
-}
-
-.quick-play:hover {
-  transform: scale(1.08);
-}
-
 /* TABLET */
-
 @media (max-width: 900px) {
   .quick-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
-  }
-
-  .quick-card {
-    min-height: 82px;
-    padding-right: 76px;
-  }
-
-  .quick-card .quick-image {
-    width: 65px;
-    height: 72px;
-  }
-
-  .quick-info h3 {
-    font-size: 13px;
-  }
-
-  .quick-actions {
-    right: 5px;
-    gap: 2px;
-  }
-
-  .favorite-button {
-    width: 26px;
-    font-size: 20px;
-  }
-
-  .quick-play {
-    width: 34px;
-    height: 34px;
   }
 }
 
 /* MOBILE */
-
-@media (max-width: 480px) {
-  .quick-section {
-    margin-top: 25px;
+@media (max-width: 600px) {
+  .quick-grid {
+    grid-template-columns: 1fr;
   }
 
-  .quick-heading {
-    margin-bottom: 16px;
+  .quick-card {
+    height: 75px;
   }
 
-  .quick-heading h2 {
-    font-size: 22px;
+  .quick-card img {
+    width: 58px;
+    height: 58px;
+    min-width: 58px;
   }
 
-  .quick-heading span {
+  .quick-info h4,
+  .quick-title {
     font-size: 13px;
   }
-
-  .quick-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
-  }
-
-  .quick-card {
-    min-height: 72px;
-    height: 82px;
-    padding-right: 65px;
-    gap: 6px;
-    border-radius: 12px;
-  }
-
-  .quick-card .quick-image {
-    width: 48px;
-    height: 70px;
-  }
-
-  .quick-info h3 {
-    font-size: 11px;
-  }
-
-  .quick-artist {
-    font-size: 10px;
-  }
-
-  .quick-actions {
-    right: 4px;
-    gap: 0;
-  }
-
-  .favorite-button {
-    width: 23px;
-    font-size: 17px;
-  }
-
-  .quick-play {
-    width: 29px;
-    height: 29px;
-    font-size: 10px;
-    opacity: 1;
-  }
 }
 
-/* TOUCH SCREEN */
-
-@media (hover: none) {
-  .quick-play {
-    opacity: 1;
-  }
-}
-
-/* SMALL SCREEN */
-
-@media (max-width: 360px) {
+/* SMALL MOBILE */
+@media (max-width: 380px) {
   .quick-card {
-    padding-right: 57px;
-    gap: 4px;
+    gap: 8px;
   }
 
-  .quick-card .quick-image {
-    width: 40px;
+  .quick-card img {
+    width: 52px;
+    height: 52px;
+    min-width: 52px;
   }
 
-  .quick-info h3 {
-    font-size: 10px;
-  }
-
-  .favorite-button {
-    width: 20px;
-    font-size: 16px;
-  }
-
-  .quick-play {
-    width: 27px;
-    height: 27px;
+  .quick-info h4,
+  .quick-title {
+    font-size: 12px;
   }
 }
