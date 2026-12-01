@@ -106,3 +106,19 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+.favorite-button {
+  background: transparent;
+  border: none;
+  color: #ffffff;
+  font-size: 23px;
+  cursor: pointer;
+  padding: 5px;
+  margin-top: 5px;
+  transition: transform 0.2s ease;
+}
+
+.favorite-button:hover {
+  transform: scale(1.2);
+}
+

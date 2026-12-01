@@ -17,6 +17,7 @@ function Sidebar({ activePage, onNavigate }) {
 
   return (
     <aside className="sidebar">
+
       <div className="logo">
         <span className="logo-icon">♫</span>
         <h2>Sonora</h2>
@@ -34,7 +35,7 @@ function Sidebar({ activePage, onNavigate }) {
             onClick={() => onNavigate(item.name)}
           >
             <span>{item.icon}</span>
-            {item.name}
+            <span className="side-label">{item.name}</span>
           </button>
         ))}
       </div>
@@ -51,10 +52,11 @@ function Sidebar({ activePage, onNavigate }) {
             onClick={() => onNavigate(item.name)}
           >
             <span>{item.icon}</span>
-            {item.name}
+            <span className="side-label">{item.name}</span>
           </button>
         ))}
       </div>
+
     </aside>
   );
 }

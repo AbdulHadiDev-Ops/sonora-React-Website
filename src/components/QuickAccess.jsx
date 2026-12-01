@@ -29,7 +29,11 @@ export const quickSongs = [
   },
 ];
 
-function QuickAccess({ onSongSelect }) {
+function QuickAccess({
+  onSongSelect,
+  favorites = [],
+  onFavoriteToggle,
+}) {
   return (
     <section className="quick-section">
       <div className="quick-heading">
@@ -38,20 +42,34 @@ function QuickAccess({ onSongSelect }) {
       </div>
 
       <div className="quick-grid">
-        {quickSongs.map((song, index) => (
-          <div className="quick-card" key={index}>
-            <img src={song.image} alt={song.title} />
+        {quickSongs.map((song, index) => {
+          const isFavorite = favorites.some(
+            (item) => item.title === song.title
+          );
 
-            <h3>{song.title}</h3>
+          return (
+            <div className="quick-card" key={index}>
+              <img src={song.image} alt={song.title} />
 
-            <button
-              className="quick-play"
-              onClick={() => onSongSelect(song)}
-            >
-              ▶
-            </button>
-          </div>
-        ))}
+              <h3>{song.title}</h3>
+
+              <button
+                className="quick-play"
+                onClick={() => onSongSelect(song)}
+              >
+                ▶
+              </button>
+
+              <button
+                className="favorite-button"
+                onClick={() => onFavoriteToggle(song)}
+                aria-label="Toggle favorite"
+              >
+                {isFavorite ? "❤️" : "♡"}
+              </button>
+            </div>
+          );
+        })}
       </div>
     </section>
   );

@@ -49,10 +49,43 @@
   transition: 0.3s;
 }
 
-.arrow-btn:hover {
+.arrow-btn {
+  position: relative;
+}
+
+.arrow-tooltip {
+  position: absolute;
+  bottom: -38px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #282828;
+  color: white;
+  padding: 6px 10px;
+  border-radius: 5px;
+  font-size: 11px;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: 0.2s;
+  z-index: 200;
+}
+
+.arrow-btn:hover:not(:disabled) .arrow-tooltip {
+  opacity: 1;
+  visibility: visible;
+}
+
+.arrow-btn:hover:not(:disabled) {
   background: #1ed760;
   color: #000;
   transform: scale(1.08);
+}
+
+.arrow-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+  transform: none;
 }
 
 .nav-search {
@@ -214,5 +247,66 @@
 
   .nav-right {
     gap: 5px;
+  }
+}
+
+@media (max-width: 600px) {
+  .navbar {
+    min-height: 68px;
+    padding: 0 8px;
+    gap: 6px;
+  }
+
+  .nav-left {
+    gap: 7px;
+    flex: 1;
+    min-width: 0;
+  }
+
+  /* Mobile par arrows show honge */
+  .nav-arrows {
+    display: flex;
+    gap: 4px;
+    flex-shrink: 0;
+  }
+
+  .arrow-btn {
+    width: 29px;
+    height: 29px;
+    font-size: 22px;
+  }
+
+  .nav-search {
+    flex: 1;
+    min-width: 0;
+    width: auto;
+    height: 40px;
+    padding: 0 9px;
+    gap: 6px;
+  }
+
+  .nav-search input {
+    min-width: 0;
+    font-size: 11px;
+  }
+
+  .search-icon {
+    font-size: 19px;
+  }
+
+  .nav-right {
+    gap: 4px;
+    flex-shrink: 0;
+  }
+
+  .profile {
+    width: 32px;
+    height: 32px;
+  }
+
+  .install-btn,
+  .notification-btn,
+  .premium-btn {
+    display: none;
   }
 }

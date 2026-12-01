@@ -29,7 +29,11 @@ export const trendingSongs = [
   },
 ];
 
-function TrendingSongs({ onSongSelect }) {
+function TrendingSongs({
+  onSongSelect,
+  favorites = [],
+  onFavoriteToggle,
+}) {
   return (
     <section className="trending-section">
       <div className="trending-heading">
@@ -42,23 +46,37 @@ function TrendingSongs({ onSongSelect }) {
       </div>
 
       <div className="trending-grid">
-        {trendingSongs.map((song, index) => (
-          <div className="trending-card" key={index}>
-            <div className="trending-cover">
-              <img src={song.image} alt={song.title} />
+        {trendingSongs.map((song, index) => {
+          const isFavorite = favorites.some(
+            (item) => item.title === song.title
+          );
+
+          return (
+            <div className="trending-card" key={index}>
+              <div className="trending-cover">
+                <img src={song.image} alt={song.title} />
+
+                <button
+                  className="trending-play"
+                  onClick={() => onSongSelect(song)}
+                >
+                  ▶
+                </button>
+              </div>
+
+              <h3>{song.title}</h3>
+              <p>{song.artist}</p>
 
               <button
-                className="trending-play"
-                onClick={() => onSongSelect(song)}
+                className="favorite-button"
+                onClick={() => onFavoriteToggle(song)}
+                aria-label="Toggle favorite"
               >
-                ▶
+                {isFavorite ? "❤️" : "♡"}
               </button>
             </div>
-
-            <h3>{song.title}</h3>
-            <p>{song.artist}</p>
-          </div>
-        ))}
+          );
+        })}
       </div>
     </section>
   );

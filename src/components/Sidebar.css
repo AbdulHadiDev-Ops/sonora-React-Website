@@ -1,4 +1,6 @@
 
+/* SIDEBAR */
+
 .sidebar {
   width: 240px;
   min-width: 240px;
@@ -7,6 +9,8 @@
   padding: 28px 20px;
   border-right: 1px solid #1c261f;
 }
+
+/* LOGO */
 
 .logo {
   display: flex;
@@ -18,12 +22,17 @@
 .logo-icon {
   color: #1ed760;
   font-size: 32px;
+  font-weight: bold;
 }
 
 .logo h2 {
   color: #ffffff;
   font-size: 23px;
+  font-weight: 700;
+  margin: 0;
 }
+
+/* SECTIONS */
 
 .sidebar-section {
   margin-bottom: 35px;
@@ -36,43 +45,39 @@
   margin-bottom: 18px;
 }
 
+/* LINKS */
+
 .side-link {
   width: 100%;
   display: flex;
   align-items: center;
   gap: 12px;
-
   background: transparent;
   border: none;
   color: #ffffff;
-
-  text-decoration: none;
   text-align: left;
   padding: 13px 12px;
   border-radius: 8px;
   margin-bottom: 7px;
-
   font-size: 14px;
   font-family: inherit;
   cursor: pointer;
-
   transition: 0.3s ease;
 }
 
-.side-link span {
+.side-link > span:first-child {
   color: #ffffff;
   font-size: 19px;
+  flex-shrink: 0;
 }
 
-.side-link:hover {
-  color: #ffffff;
-  background: #19251d;
-}
-
+.side-link:hover,
 .side-link.active {
   color: #ffffff;
   background: #19251d;
 }
+
+/* TABLET AND MOBILE */
 
 @media (max-width: 768px) {
   .sidebar {
@@ -81,22 +86,41 @@
     padding: 20px 8px;
   }
 
-  .logo h2,
+  .logo {
+    justify-content: center;
+    flex-direction: column;
+    gap: 2px;
+    margin-bottom: 35px;
+  }
+
+  .logo-icon {
+    font-size: 27px;
+  }
+
+  .logo h2 {
+    display: block;
+    font-size: 10px;
+  }
+
   .sidebar-title {
     display: none;
   }
 
-  .logo {
-    justify-content: center;
-  }
-
   .side-link {
     justify-content: center;
-    font-size: 0;
+    gap: 0;
     padding: 13px 5px;
   }
 
-  .side-link span {
-    font-size: 20px;
+  .side-link > span:first-child {
+    font-size: 21px;
+  }
+
+  .side-label {
+    display: none;
+  }
+
+  .sidebar-section {
+    margin-bottom: 25px;
   }
 }
