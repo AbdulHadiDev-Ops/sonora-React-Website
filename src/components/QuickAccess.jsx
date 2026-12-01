@@ -1,4 +1,3 @@
-
 import React from "react";
 import "./QuickAccess.css";
 
@@ -36,41 +35,65 @@ function QuickAccess({
 }) {
   return (
     <section className="quick-section">
+
       <div className="quick-heading">
         <h2>Quick Access</h2>
         <span>See all</span>
       </div>
 
       <div className="quick-grid">
-        {quickSongs.map((song, index) => {
+        {quickSongs.map((song) => {
+
           const isFavorite = favorites.some(
             (item) => item.title === song.title
           );
 
           return (
-            <div className="quick-card" key={index}>
-              <img src={song.image} alt={song.title} />
+            <div className="quick-card" key={song.title}>
 
-              <h3>{song.title}</h3>
+              <img
+                className="quick-image"
+                src={song.image}
+                alt={song.title}
+              />
 
-              <button
-                className="quick-play"
-                onClick={() => onSongSelect(song)}
-              >
-                ▶
-              </button>
+              <div className="quick-info">
+                <h3>{song.title}</h3>
 
-              <button
-                className="favorite-button"
-                onClick={() => onFavoriteToggle(song)}
-                aria-label="Toggle favorite"
-              >
-                {isFavorite ? "❤️" : "♡"}
-              </button>
+                <span className="quick-artist">
+                  {song.artist}
+                </span>
+              </div>
+
+              <div className="quick-actions">
+
+                <button
+                  className="favorite-button"
+                  onClick={() => onFavoriteToggle(song)}
+                  aria-label={
+                    isFavorite
+                      ? "Remove from favorites"
+                      : "Add to favorites"
+                  }
+                >
+                  {isFavorite ? "♥" : "♡"}
+                </button>
+
+                <button
+                  className="quick-play"
+                  onClick={() => onSongSelect(song)}
+                  aria-label={`Play ${song.title}`}
+                >
+                  ▶
+                </button>
+
+              </div>
+
             </div>
           );
         })}
       </div>
+
     </section>
   );
 }
